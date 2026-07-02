@@ -37,7 +37,7 @@ def check_message(message):
 
 @bot.message_handler(content_types=['new_chat_members'])
 def make_some(message):
-    bot.send_message(message.chat.id, 'I accepted a new user!')
-    bot.approve_chat_join_request(message.chat.id, message.from_user.id)
+    for new_member in message.new_chat_members:
+        bot.send_message(message.chat.id, f"{message.from_user.first_name} добавил {new_member.first_name} в чат!")
 
 bot.infinity_polling(none_stop=True)
